@@ -45,9 +45,9 @@ jobs:
           - php-version: 8.3
             symfony-version: 8.1.*
           - php-version: 8.2
-            symfony-version: 8.2.*
+            symfony-version: 8.2.x-dev
           - php-version: 8.3
-            symfony-version: 8.2.*
+            symfony-version: 8.2.x-dev
     steps:
       - name: Setup PHP ${{ matrix.php-version }} ${{ matrix.thread-safety }}
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
