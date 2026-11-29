@@ -1016,14 +1016,15 @@ doctrine:
         driver_schemes:
             duckdb: DuckDb\DBAL\Driver
         options:
+            !php/const PDO::ATTR_EMULATE_PREPARES: true
             !php/const PDO::DUCKDB_ATTR_INIT_COMMAND:
-                "ATTACH 'quack:127.0.0.1:9494' AS remote (TOKEN 'secret'); USE remote;"
+                "ATTACH 'quack:127.0.0.1:9494' AS remote (TOKEN 'secret'); CONNECT remote;"
 ```
 
 ```php
 $conn = $this->entityManager->getConnection();
 // open quack connection on demand
-// $conn->executeStatement("ATTACH 'quack:127.0.0.1:9494' AS remote (TOKEN 'secret'); USE remote;");
+// $conn->executeStatement("ATTACH 'quack:127.0.0.1:9494' AS remote (TOKEN 'secret'); CONNECT remote;");
 $conn->executeStatement('CREATE TABLE IF NOT EXISTS table1 (v VARCHAR, v2 VARCHAR)');
 $conn->executeStatement("INSERT INTO table1 VALUES ('foo', 'bar')");
 
