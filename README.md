@@ -24,6 +24,12 @@ pie install thomas-0816/pdo-duckdb-php:^1
 pie install thomas-0816/pdo-duckdb-php:^2
 ```
 
+`pdo_duckdb` is a native DuckDB database driver for the PHP Data Objects (PDO) interface.\
+As a native PHP extension, it is implemented in C/C++ and does not require PHP FFI or preloading.\
+It is also thread safe and fully tested with php-cli, php-fpm, mod_php, FrankenPHP (PHP-ZTS), Swoole and Parallel.\
+The release packages contain pre-compiled binaries for all supported platforms and DuckDB is directly included.
+DuckDB extensions work the same way as they do in DuckDB CLI.
+
 ## Configuration
 
 Change `config/packages/doctrine.yaml`
